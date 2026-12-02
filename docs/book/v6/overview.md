@@ -35,6 +35,6 @@ This package provides two middleware classes:
 - `Dot\ErrorHandler\LogErrorHandler`, which extends `ErrorHandler` and logs every error through a PSR-3 logger, optionally with [extra request data](extra/introduction.md)
 
 Version 6 works with any PSR-11 container, any PSR-3 logger and any PSR-15 middleware pipeline.
-It no longer installs `dotkernel/dot-log`, `laminas/laminas-diactoros` or `mezzio/mezzio` for you; see [Installation](installation.md).
+It no longer installs `dotkernel/dot-log` for you, and it no longer requires `laminas/laminas-diactoros` directly; see [Installation](installation.md).
 
 Upgrading from an earlier version? Read [Upgrading](upgrading.md).

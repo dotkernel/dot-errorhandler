@@ -9,7 +9,7 @@ The table lists every change in 6.0 that can affect an application, what you wou
 | PHP 8.2 support dropped | Composer refuses to install | Use PHP 8.3 or later |
 | `ext-mbstring` is required | Composer refuses to install | Enable the `mbstring` extension |
 | `dotkernel/dot-log` is no longer installed with this package | `Class "Dot\Log\Logger" not found`, or the `dot-log.default_logger` service is missing | `composer require dotkernel/dot-log` |
-| `laminas/laminas-diactoros` and `mezzio/mezzio` are no longer installed with this package | Missing PSR-7 or Mezzio classes, in applications that relied on this package to install them | Require them directly |
+| `laminas/laminas-diactoros` is no longer a direct requirement. Mezzio still makes Composer install a PSR-7 implementation, but Composer selects which one | `Laminas\Diactoros` classes are missing if Composer installs another PSR-7 implementation and your application did not require Diactoros itself | `composer require laminas/laminas-diactoros` |
 | Providers are enabled only by `'enabled' => true` | A provider configured with `1`, `'yes'` or `'true'` stops logging | Use `true` |
 | `loggerEnabled` must be a boolean; a missing key means `false` | `InvalidArgumentException: Logger: '[loggerEnabled'] must be a boolean` | Use `true` or `false`, and cast values read from environment variables |
 | The logger service must implement `Psr\Log\LoggerInterface` | `InvalidArgumentException` when the container builds the error handler | Point `logger` at a PSR-3 service |

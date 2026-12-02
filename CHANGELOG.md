@@ -5,7 +5,8 @@
 ### Changed
 
 - Requires PHP 8.3, 8.4, 8.5 or 8.6
-- Depends on `psr/log`, `psr/container` and `psr/http-server-handler` instead of `dotkernel/dot-log`, `laminas/laminas-diactoros` and `mezzio/mezzio`, which are now suggested
+- Depends on `psr/log` and `psr/container` instead of `dotkernel/dot-log` and `laminas/laminas-diactoros`; `dotkernel/dot-log` is now suggested
+- Declares `psr/http-server-handler`, which was previously installed only through `psr/http-server-middleware`
 - `laminas/laminas-stratigility` requirement narrowed to `^4.3.1`
 - `LogErrorHandler` extends `ErrorHandler`
 - `LogErrorHandlerFactory::__invoke()` returns `LogErrorHandler`
@@ -30,7 +31,8 @@
 ### Removed
 
 - PHP 8.2 support
-- `dotkernel/dot-log`, `laminas/laminas-diactoros` and `mezzio/mezzio` as runtime requirements
+- `dotkernel/dot-log` and `laminas/laminas-diactoros` as runtime requirements
+- The dev dependency `mikey179/vfsstream`. The tests use a temporary directory on the real file system
 
 ### Fixed
 

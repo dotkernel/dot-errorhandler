@@ -15,6 +15,7 @@ use Dot\ErrorHandler\Extra\Provider\TraceProvider;
 use Dot\ErrorHandler\LogErrorHandler as Subject;
 use Dot\Log\Formatter\Json;
 use Dot\Log\Logger;
+use DotTest\ErrorHandler\Fixture\TemporaryDirectory;
 use DotTest\ErrorHandler\Fixture\TestLogger;
 use DotTest\ErrorHandler\Fixture\ThrowingHandler;
 use DotTest\ErrorHandler\Fixture\ThrowingLogger;
@@ -25,8 +26,6 @@ use Laminas\Diactoros\Response;
 use Laminas\Diactoros\ServerRequest;
 use Laminas\Stdlib\ArrayObject;
 use Laminas\Stratigility\Middleware\ErrorResponseGenerator;
-use org\bovigo\vfs\vfsStream;
-use org\bovigo\vfs\vfsStreamDirectory;
 use PHPUnit\Framework\TestCase;
 use Psr\Container\ContainerExceptionInterface;
 use Psr\Http\Message\ResponseInterface;
@@ -51,7 +50,7 @@ class LogErrorHandlerTest extends TestCase
     private Throwable $exception;
     private ErrorResponseGenerator $errorResponseGenerator;
     private TestLogger $logger;
-    private vfsStreamDirectory $fileSystem;
+    private string $temporaryDirectory;
 
     public function setUp(): void
     {
@@ -66,7 +65,12 @@ class LogErrorHandlerTest extends TestCase
             $this->logger
         );
         $this->exception              = new RuntimeException('Not Implemented', 501);
-        $this->fileSystem             = vfsStream::setup('root', 0644, ['log']);
+        $this->temporaryDirectory     = TemporaryDirectory::create();
+    }
+
+    protected function tearDown(): void
+    {
+        TemporaryDirectory::remove($this->temporaryDirectory);
     }
 
     public function testWillCreateWithDefaultParameters(): void
@@ -346,8 +350,9 @@ class LogErrorHandlerTest extends TestCase
 
         $logErrorHandler->process($this->serverRequest, new ThrowingHandler($this->exception));
 
-        $this->assertTrue($this->fileSystem->hasChild('test-error-log.log'));
-        $this->assertNotEmpty(file_get_contents($this->fileSystem->url() . '/test-error-log.log'));
+        $logFile = $this->temporaryDirectory . '/test-error-log.log';
+        $this->assertFileExists($logFile);
+        $this->assertNotEmpty(file_get_contents($logFile));
     }
 
     /**
@@ -361,7 +366,7 @@ class LogErrorHandlerTest extends TestCase
                     'name'    => 'stream',
                     'level'   => Logger::ALERT,
                     'options' => [
-                        'stream'    => $this->fileSystem->url() . '/test-error-log.log',
+                        'stream'    => $this->temporaryDirectory . '/test-error-log.log',
                         'filters'   => [
                             'allMessages' => [
                                 'name'    => 'level',
