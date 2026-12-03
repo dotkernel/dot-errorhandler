@@ -104,4 +104,52 @@
          <loc>https://docs.dotkernel.org/dot-errorhandler/v5/extra/trace/</loc>
          <lastmod>2026-12-03</lastmod>
     </url>
+    <url>
+         <loc>https://docs.dotkernel.org/dot-errorhandler/v6/configuration/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.dotkernel.org/dot-errorhandler/v6/installation/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.dotkernel.org/dot-errorhandler/v6/log-files/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.dotkernel.org/dot-errorhandler/v6/overview/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.dotkernel.org/dot-errorhandler/v6/upgrading/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.dotkernel.org/dot-errorhandler/v6/extra/cookie/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.dotkernel.org/dot-errorhandler/v6/extra/header/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.dotkernel.org/dot-errorhandler/v6/extra/introduction/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.dotkernel.org/dot-errorhandler/v6/extra/request/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.dotkernel.org/dot-errorhandler/v6/extra/server/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.dotkernel.org/dot-errorhandler/v6/extra/session/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.dotkernel.org/dot-errorhandler/v6/extra/trace/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
 </urlset>
